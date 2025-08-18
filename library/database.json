@@ -1,0 +1,74 @@
+{
+    "9799982513522": {
+        "title": "The Python Guide",
+        "author": "Jane Doe",
+        "genre": "Programming",
+        "year": "2023",
+        "isbn": "9799982513522"
+    },
+    "9798305779075": {
+        "title": "Machine Learning Basics",
+        "author": "John Smith",
+        "genre": "Technology",
+        "year": "2022",
+        "isbn": "9798305779075"
+    },
+    "9797039338358": {
+        "title": "Data Structures",
+        "author": "Alice Johnson",
+        "genre": "Computer Science",
+        "year": "2021",
+        "isbn": "9797039338358"
+    },
+    "9798397735467": {
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "genre": "Fiction",
+        "year": "1925",
+        "isbn": "9798397735467"
+    },
+    "Books": {
+        "9799974417646": {
+            "title": "Machine Learning Basics",
+            "author": "John Smith",
+            "genre": "Technology",
+            "year": "2022",
+            "isbn": "9799974417646"
+        },
+        "9782765147915": {
+            "title": "Data Structures",
+            "author": "Alice Johnson",
+            "genre": "Computer Science",
+            "year": "2021",
+            "isbn": "9782765147915"
+        },
+        "9780086858124": {
+            "title": "The Great Gatsby",
+            "author": "F. Scott Fitzgerald",
+            "genre": "Fiction",
+            "year": "1925",
+            "isbn": "9780086858124"
+        },
+        "9789072182510": {
+            "title": "Machine Learning Basics",
+            "author": "John Smith",
+            "genre": "Technology",
+            "year": "2022",
+            "isbn": "9789072182510"
+        },
+        "9790423426955": {
+            "title": "Data Structures",
+            "author": "Alice Johnson",
+            "genre": "Computer Science",
+            "year": "2021",
+            "isbn": "9790423426955"
+        },
+        "9792545267774": {
+            "title": "The Great Gatsby",
+            "author": "F. Scott Fitzgerald",
+            "genre": "Fiction",
+            "year": "1925",
+            "isbn": "9792545267774"
+        }
+    }
+}

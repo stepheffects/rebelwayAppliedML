@@ -13,10 +13,14 @@ class Library:
     id: str = field(init=False, default_factory=RandomUtils.generate_random_isbn)
 
     def populate_library_database(self)->dict:
-        data = Fstream.load_json_file(self.database_path)
-        for book_id, book_data in data["Books"].items():
-            book = Book(title=book_data["title"], author=book_data["author"], genre=book_data["genre"], year=book_data["year"], isbn=book_id)
-            self.database[book_id] = book
+        try:
+            data = Fstream.load_json_file(self.database_path)
+            if "Books" in data:
+                for book_id, book_data in data["Books"].items():
+                    book = Book(title=book_data["title"], author=book_data["author"], genre=book_data["genre"], year=book_data["year"], isbn=book_id)
+                    self.database[book_id] = book
+        except FileNotFoundError:
+            pass
 
     def search_books(self, query: str)->list[Book]:
         matching_books = []
@@ -42,7 +46,9 @@ class Library:
         return len(self.database)
     
     def add_book_to_library(self, book:Book):
-        new_book = {
+        self.database[book.isbn] = book
+
+        new_book_dict = {
             "title": book.title,
             "author": book.author,
             "genre": book.genre,
@@ -50,10 +56,18 @@ class Library:
             "isbn": book.isbn
         }
 
-        self.database[book.isbn] = new_book
+        try:
+            with open(self.database_path, 'r') as file:
+                file_data = json.load(file)
+                if "Books" not in file_data:
+                    file_data["Books"] = {}
+        except FileNotFoundError:
+            file_data = {"Books": {}}
+
+        file_data["Books"][book.isbn] = new_book_dict
 
         with open(self.database_path, 'w') as file:
-            json.dump(self.database, file, indent=4)
+            json.dump(file_data, file, indent=4)
 
         print(f"Added {book.title} by {book.author} to the library.")
 
@@ -73,8 +87,18 @@ class Library:
             del self.database[isbn]
             print(f"Removed {book_name} from the library.")
 
+        try:
+            with open(self.database_path, 'r') as file:
+                file_data = json.load(file)
+        except FileNotFoundError:
+            file_data = {"Books": {}}
+
+        for isbn in books_to_remove:
+            if isbn in file_data["Books"]:
+                del file_data["Books"][isbn]
+
         with open(self.database_path, 'w') as file:
-            json.dump(self.database, file, indent=4)
+            json.dump(file_data, file, indent=4)
 
     def remove_book_from_library_by_selection(self):
         pass
